@@ -30,6 +30,7 @@ export default function Footer() {
           <FooterCol heading="Our work" items={[
             { href: "/blog",   label: "Blog" },
             { href: "/events", label: "Events" },
+            { href: "/media",  label: "Media" },
           ]} />
           <FooterCol heading="About" items={[
             { href: "/about",   label: "Who we are" },

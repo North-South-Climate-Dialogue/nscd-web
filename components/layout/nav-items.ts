@@ -32,6 +32,7 @@ export const NAV: NavItem[] = [
     children: [
       { href: "/blog", label: "Blog" },
       { href: "/events", label: "Events" },
+      { href: "/media", label: "Media" },
     ],
   },
   {
