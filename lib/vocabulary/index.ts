@@ -1,7 +1,12 @@
 import vocabulary from "@/data/vocabulary.json";
+import funnyAnswers from "@/data/funny-answers.json";
 import type { VocabEntry } from "@/types/vocabulary";
 
-const entries: VocabEntry[] = vocabulary as VocabEntry[];
+const funny = funnyAnswers as Record<string, string>;
+
+const entries: VocabEntry[] = (vocabulary as VocabEntry[]).map((e) =>
+  funny[e.id] ? { ...e, funnyAnswer: funny[e.id] } : e,
+);
 
 export function getAllVocab(): VocabEntry[] {
   return entries;

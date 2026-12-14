@@ -1,4 +1,5 @@
 import type { VocabEntry } from "@/types/vocabulary";
+import { withFunnyAnswer } from "@/lib/quiz/understanding";
 
 /**
  * "Test your understanding" — mixed quiz engine.
@@ -26,6 +27,8 @@ export type ChoiceStyle = "zh-term" | "zh-char" | "en-word" | "en-desc";
 export interface QuizChoice {
   text: string;
   correct: boolean;
+  /** A deliberately absurd wrong answer. */
+  funny?: boolean;
 }
 
 export interface QuizQuestion {
@@ -128,10 +131,12 @@ function buildMatch(e: VocabEntry, all: VocabEntry[]): QuizQuestion {
     2,
   );
 
-  const choices: QuizChoice[] = shuffle([
+  const base: QuizChoice[] = [
     { text: correct, correct: true },
     ...distractors.map((t) => ({ text: t, correct: false })),
-  ]);
+  ];
+  // Funny answers are definitions, so they only fit definition questions.
+  const choices = shuffle(target === "description" ? withFunnyAnswer(e, base) : base);
 
   return {
     type: "match",

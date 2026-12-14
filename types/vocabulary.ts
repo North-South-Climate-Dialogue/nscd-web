@@ -11,6 +11,8 @@ export interface VocabEntry {
   answerC: string;
   example: string;
   exampleEnglish: string;
+  /** Optional absurd-but-official-sounding wrong answer (data/funny-answers.json). */
+  funnyAnswer?: string;
 }
 
 /**

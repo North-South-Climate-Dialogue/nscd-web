@@ -110,7 +110,11 @@ export default function QuizPlay({
           <div className="flex items-start gap-4 flex-wrap">
             <div className="flex-1 min-w-[200px]">
               <div className="label-mono text-coral mb-1">
-                {chosenIndex === correctIndex ? "Correct" : "Not quite"}
+                {chosenIndex === correctIndex
+                  ? "Correct"
+                  : question.choices[chosenIndex ?? -1]?.funny
+                    ? "Tempting, but no"
+                    : "Not quite"}
               </div>
 
               {/* Always reveal the full term so every type teaches the word */}

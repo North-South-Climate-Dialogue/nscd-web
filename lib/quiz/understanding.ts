@@ -14,6 +14,8 @@ import type { VocabEntry } from "@/types/vocabulary";
 export interface QuizChoice {
   text: string;
   correct: boolean;
+  /** A deliberately absurd wrong answer. */
+  funny?: boolean;
 }
 
 export interface QuizQuestion {
@@ -30,6 +32,23 @@ function shuffle<T>(arr: T[]): T[] {
   return out;
 }
 
+/** How often a funny wrong answer replaces a serious one. */
+export const FUNNY_ANSWER_RATE = 1 / 3;
+
+/**
+ * Sometimes swap one serious wrong answer for the term's funny one, so the
+ * quiz stays a real test while occasionally making players laugh.
+ */
+export function withFunnyAnswer(entry: VocabEntry, choices: QuizChoice[]): QuizChoice[] {
+  if (!entry.funnyAnswer || Math.random() >= FUNNY_ANSWER_RATE) return choices;
+  const wrong = choices.map((c, i) => (c.correct ? -1 : i)).filter((i) => i >= 0);
+  if (wrong.length === 0) return choices;
+  const swap = wrong[Math.floor(Math.random() * wrong.length)];
+  return choices.map((c, i) =>
+    i === swap ? { text: entry.funnyAnswer!, correct: false, funny: true } : c,
+  );
+}
+
 export function buildQuiz(pool: VocabEntry[], count: number): QuizQuestion[] {
   const picks = shuffle(pool).slice(0, count);
   return picks.map((entry) => {
@@ -38,6 +57,6 @@ export function buildQuiz(pool: VocabEntry[], count: number): QuizQuestion[] {
       { text: entry.answerB, correct: entry.answerB === entry.description },
       { text: entry.answerC, correct: entry.answerC === entry.description },
     ];
-    return { entry, choices: shuffle(choices) };
+    return { entry, choices: shuffle(withFunnyAnswer(entry, choices)) };
   });
 }

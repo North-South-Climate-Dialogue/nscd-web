@@ -124,12 +124,18 @@ export default function QuizPlay({
           <div className="flex items-start gap-4 flex-wrap">
             <div className="flex-1 min-w-[200px]">
               <div className="label-mono text-coral mb-1">
-                {chosenIndex === correctIndex ? "Correct" : "Not quite"}
+                {chosenIndex === correctIndex
+                  ? "Correct"
+                  : question.choices[chosenIndex ?? -1]?.funny
+                    ? "Tempting, but no"
+                    : "Not quite"}
               </div>
               <p className="text-ink text-[15px] leading-[1.55]">
                 {chosenIndex === correctIndex
                   ? "Nicely done. This word is now in your learned list."
-                  : "The correct definition is highlighted above. Keep going — you'll see this word again."}
+                  : question.choices[chosenIndex ?? -1]?.funny
+                    ? "That one was a joke answer. The real definition is highlighted above."
+                    : "The correct definition is highlighted above. Keep going — you'll see this word again."}
               </p>
               {question.entry.example && (
                 <div className="mt-3 border-l-2 border-ink/30 pl-3 space-y-1.5">
