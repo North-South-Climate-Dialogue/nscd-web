@@ -1,0 +1,43 @@
+[
+  { "id": "climate-basics", "title": "Climate basics", "titleZh": "气候基础",
+    "terms": ["climate", "weather", "temperature", "rise", "climate-change", "global-warming", "greenhouse-gas", "carbon-dioxide", "extreme-weather", "ozone-layer"] },
+
+  { "id": "green-living", "title": "Everyday green living", "titleZh": "绿色生活",
+    "terms": ["eco-friendly", "reduce", "reuse", "recycling", "waste", "food-waste", "composting", "public-transit", "electric-vehicle", "community", "action"] },
+
+  { "id": "living-world", "title": "The living world", "titleZh": "自然世界",
+    "terms": ["ecosystem", "habitat", "species", "biodiveristy", "rainforest", "wetland", "glacier", "sea-level", "environmental-protection", "extinction"] },
+
+  { "id": "energy-sources", "title": "Where energy comes from", "titleZh": "能源来源",
+    "terms": ["coal", "oil", "natural-gas", "fossil-fuels", "burning", "renewable-energy", "solar-energy", "wind-energy", "geothermal-energy", "biomass", "hydrogen-energy"] },
+
+  { "id": "land-under-pressure", "title": "Disasters and damaged land", "titleZh": "灾害与土地退化",
+    "terms": ["flood", "drought", "wildfire", "heatwave", "deforestation", "desertification", "soil-erosion", "contamination", "degradation", "loss"] },
+
+  { "id": "food-farms-forests", "title": "Food, farms and forests", "titleZh": "粮食、农业与森林",
+    "terms": ["agriculture", "irrigation", "plant-based-diet", "overfishing", "food-security", "livestock-emissions", "methane", "nitrous-oxide", "afforestation", "reforestation"] },
+
+  { "id": "carbon-and-emissions", "title": "Carbon and emissions", "titleZh": "碳与排放",
+    "terms": ["carbon-footprint", "net-zero", "carbon-neutrality", "carbon-peak", "carbon-sink", "carbon-offset", "manufacturing", "industrial-emissions", "sulfur-dioxide", "carbon-intensive", "energy-intensive"] },
+
+  { "id": "clean-energy-shift", "title": "The clean energy shift", "titleZh": "清洁能源转型",
+    "terms": ["energy-transition", "clean-technology", "energy-efficiency", "energy-conservation", "electrification", "battery-storage", "power-grid", "infrastructure", "energy-security", "decarbonization", "fossil-fuel-phase-out"] },
+
+  { "id": "people-and-justice", "title": "People and climate justice", "titleZh": "人与气候正义",
+    "terms": ["behaviour", "sustainability", "climate-crisis", "climate-adaptation", "climate-mitigation", "climate-resilience", "climate-vulnerability", "climate-justice", "migration", "climate-refugee", "capacity-building"] },
+
+  { "id": "policy-toolkit", "title": "The policy toolkit", "titleZh": "政策工具",
+    "terms": ["policy", "target", "climate-policy", "environmental-regulation", "subsidy", "climate-governance", "climate-roadmap", "transition-pathway", "green-recovery", "greenwashing"] },
+
+  { "id": "global-and-china", "title": "Global agreements and China's goals", "titleZh": "全球协议与中国目标",
+    "terms": ["paris-agreement", "cop-conference", "climate-pact", "global-stocktake", "technology-transfer", "green-development", "dual-carbon-goals", "ecological-civilization", "beautiful-china", "1-plus-n-policy-framework", "belt-and-road-initiative"] },
+
+  { "id": "money-and-markets", "title": "Climate money and carbon markets", "titleZh": "气候资金与碳市场",
+    "terms": ["investment", "capital", "debt", "bond", "climate-finance", "climate-fund", "carbon-tax", "carbon-price", "carbon-market", "emissions-trading", "cap-and-trade", "carbon-leakage"] },
+
+  { "id": "risk-and-forecasting", "title": "Risk and forecasting", "titleZh": "风险与预测",
+    "terms": ["risk", "insurance", "supply-chain", "physical-risk", "transition-risk", "disaster-risk", "risk-assessment", "uncertainty", "model", "climate-scenario"] },
+
+  { "id": "earth-systems", "title": "Earth systems and big solutions", "titleZh": "地球系统与解决方案",
+    "terms": ["permafrost", "glacier-retreat", "ocean-acidification", "feedback-loop", "tipping-point", "planetary-boundaries", "carbon-capture", "carbon-storage", "nature-based-solutions", "circular-economy", "blue-economy"] }
+]

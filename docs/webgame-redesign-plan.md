@@ -38,7 +38,7 @@ The Mandarin-speaker track also needs the site's own text (menus, buttons, instr
 
 The game becomes a sequence of levels. Each level is one unit of 8–12 terms, studied with flashcards and closed by a 10-question quiz. A quiz score of 80% or more unlocks the next level; retries are unlimited.
 
-**Units.** The 149 existing terms are regrouped into roughly 14 units, ordered from basic to advanced. The 9 current categories are too uneven to use as units directly: "Policies & Cooperation" has 38 terms and "Technology" has 4. Large categories split into several units; small ones merge. Each term gets a unit number in the vocabulary spreadsheet, so no database change is needed for this.
+**Units.** The 149 existing terms are regrouped into roughly 14 units, ordered from basic to advanced. The 9 current categories are too uneven to use as units directly: "Policies & Cooperation" has 38 terms and "Technology" has 4. Large categories split into several units; small ones merge. The draft grouping is in [`data/units.json`](../data/units.json), kept apart from the vocabulary spreadsheet so regenerating the word list does not wipe it. Words, titles and order can change freely, but once the levels launch a unit's `id` must stay the same, because saved scores use it.
 
 **One quiz system.** Today the site has two similar games, "Quiz" and "Test your understanding". Both are folded into the unit quiz, which reuses the existing question types:
 
@@ -177,7 +177,7 @@ The Chinese definitions, English pronunciation guide and Chinese site text are w
 
 ## Open questions
 
-- [ ] **Unit grouping:** who decides which terms go in each unit, and in what order?
+- [ ] **Unit grouping:** does the team agree with the draft in `data/units.json`, including the Chinese titles?
 - [ ] **Pass mark:** is 80% right, and should the quiz be 10 questions?
 - [ ] **Who can review:** is "passed 3 levels, or fluent in both languages" the right bar?
 - [ ] **Cross-language approval:** should one of the two approvals have to come from each language group?
