@@ -6,10 +6,12 @@ export default function FlashcardDone({
   mastered,
   total,
   onRestart,
+  nextStep = { href: "/learning/glossary", label: "Back to glossary →" },
 }: {
   mastered: number;
   total: number;
   onRestart: () => void;
+  nextStep?: { href: string; label: string };
 }) {
   const pct = total === 0 ? 0 : Math.round((mastered / total) * 100);
   return (
@@ -35,10 +37,10 @@ export default function FlashcardDone({
             ↻ Start over
           </button>
           <Link
-            href="/learning/glossary"
+            href={nextStep.href}
             className="border-2 border-ink bg-paper px-5 py-4 font-extrabold uppercase tracking-[0.08em] text-[14px] hover:bg-ink hover:text-paper transition-colors"
           >
-            Back to glossary →
+            {nextStep.label}
           </Link>
         </div>
       </div>

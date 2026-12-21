@@ -48,7 +48,7 @@ The game becomes a sequence of levels. Each level is one unit of 8–12 terms, s
 
 **Level map.** A simple map shows every level as locked, open or passed, with the best score on each passed level.
 
-**Skipping ahead.** A placement quiz lets someone who already knows a unit pass it straight away, so fluent speakers are not stuck on level 1.
+**Skipping ahead.** Any locked level's own quiz can be taken straight away. Passing it opens every level up to the next one, so fluent speakers are not stuck on level 1.
 
 **Without an account.** Visitors can play without signing up; their progress stays in their browser. Signing up saves progress across devices, and browser progress is moved to the account on sign-up, as already happens for learned words.
 
@@ -141,7 +141,7 @@ A rejected or reported term goes back to its author, then through review again b
 
 ## Backend changes (Supabase)
 
-**Status: live in Supabase since Dec 21, 2026. No page uses it yet.** See `supabase/migrations/004_learning_path.sql` and `005_community_terms.sql`, and the setup steps in `supabase/README.md`.
+**Status: live in Supabase since Dec 21, 2026. The level pages use the unit scores; nothing uses the community-words part yet.** See `supabase/migrations/004_learning_path.sql` and `005_community_terms.sql`, and the setup steps in `supabase/README.md`.
 
 The backend needs three new tables and three new columns; nothing that works today has to be rebuilt. The 149 core terms stay in the vocabulary file in the code. Community terms live in Supabase, and the site merges both lists when a page loads.
 
@@ -159,6 +159,8 @@ The database itself enforces the approval rules, so they cannot be bypassed from
 **Unused tables.** Five collaboration tables from an earlier plan (`glossary_contributions`, `workshop_cohorts`, `cohort_members`, `collaborative_tasks`, `task_submissions`) are not used by any page. `proposed_terms` and `term_reviews` replace `glossary_contributions`. The others can be removed to simplify the database, or kept if workshop cohorts are still planned.
 
 ## Build order
+
+**Phase 1 status:** the level map (`/learning/levels`), level pages and quizzes are built. The word grouping in `data/units.json` is still a draft for the team to review. Level names and words can change, but a level's `id` must stay the same once people have played it.
 
 The work splits into four phases, each usable on its own. Phase 1 starts first because it needs no new content and improves the game for today's players right away.
 

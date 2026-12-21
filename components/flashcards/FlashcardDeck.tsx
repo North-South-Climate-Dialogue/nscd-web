@@ -20,13 +20,23 @@ function shuffle<T>(arr: T[]): T[] {
   return out;
 }
 
-export default function FlashcardDeck({ entries }: { entries: VocabEntry[] }) {
+/**
+ * Pass `nextStep` for a fixed deck, such as one level's words: it hides the
+ * category filter and sets where the "deck complete" button leads.
+ */
+export default function FlashcardDeck({
+  entries,
+  nextStep,
+}: {
+  entries: VocabEntry[];
+  nextStep?: { href: string; label: string };
+}) {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const { learnedIds, mark } = useProgress();
 
-  const cat = searchParams.get("cat") ?? "";
+  const cat = nextStep ? "" : (searchParams.get("cat") ?? "");
 
   const [direction, setDirection] = useState<FlipDirection>("en-to-zh");
   const [reshuffleSeed, setReshuffleSeed] = useState(0);
@@ -167,7 +177,7 @@ export default function FlashcardDeck({ entries }: { entries: VocabEntry[] }) {
       <FlashcardToolbar
         cat={cat}
         direction={direction}
-        onChangeCat={writeCat}
+        onChangeCat={nextStep ? undefined : writeCat}
         onChangeDirection={setDirection}
         onReshuffle={handleReshuffle}
       />
@@ -195,6 +205,7 @@ export default function FlashcardDeck({ entries }: { entries: VocabEntry[] }) {
             mastered={masteredThisRound.size}
             total={deck.length}
             onRestart={handleReshuffle}
+            nextStep={nextStep}
           />
         ) : (
           currentEntry && (

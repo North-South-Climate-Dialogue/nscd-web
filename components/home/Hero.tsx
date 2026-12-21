@@ -27,7 +27,7 @@ export default function Hero() {
             </p>
 
             <div className="mt-8 flex flex-wrap gap-3.5">
-              <Link href="/learning/glossary" className="btn-primary">
+              <Link href="/learning/levels" className="btn-primary">
                 Start Learning →
               </Link>
               <Link href="/quiz" className="btn-ghost">

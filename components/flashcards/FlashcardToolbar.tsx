@@ -13,16 +13,17 @@ export default function FlashcardToolbar({
 }: {
   cat: string;
   direction: FlipDirection;
-  onChangeCat: (v: string) => void;
+  /** Omit to hide the category filter. */
+  onChangeCat?: (v: string) => void;
   onChangeDirection: (v: FlipDirection) => void;
   onReshuffle: () => void;
 }) {
   return (
     <div className="sticky top-0 z-20 bg-paper border-y-2 border-ink">
       <div className="max-w-[1200px] mx-auto px-8 py-4">
-        <div className="grid grid-cols-1 lg:grid-cols-[auto_auto_1fr_auto] items-stretch gap-3">
+        <div className="flex flex-col lg:flex-row items-stretch gap-3">
           {/* Category */}
-          <label className="flex items-center border-2 border-ink bg-paper">
+          {onChangeCat && <label className="flex items-center border-2 border-ink bg-paper">
             <span className="label-mono text-sage pl-3 pr-2">Category</span>
             <select
               value={cat}
@@ -37,7 +38,7 @@ export default function FlashcardToolbar({
                 </option>
               ))}
             </select>
-          </label>
+          </label>}
 
           {/* Direction */}
           <div role="radiogroup" aria-label="Card direction" className="flex border-2 border-ink">
@@ -65,13 +66,11 @@ export default function FlashcardToolbar({
             })}
           </div>
 
-          <div /> {/* spacer */}
-
           {/* Reshuffle */}
           <button
             type="button"
             onClick={onReshuffle}
-            className="border-2 border-ink bg-paper px-4 py-2.5 text-[12px] font-bold uppercase tracking-[0.1em] hover:bg-ink hover:text-paper transition-colors"
+            className="lg:ml-auto border-2 border-ink bg-paper px-4 py-2.5 text-[12px] font-bold uppercase tracking-[0.1em] hover:bg-ink hover:text-paper transition-colors"
           >
             ↻ Reshuffle
           </button>

@@ -19,6 +19,7 @@ export default function Footer() {
             </p>
           </div>
           <FooterCol heading="Learn" items={[
+            { href: "/learning/levels",       label: "Levels" },
             { href: "/learning/glossary",     label: "Glossary" },
             { href: "/learning/pinyin-guide", label: "Simple Pinyin Guide" },
             { href: "/learning/flashcards",   label: "Flashcards" },

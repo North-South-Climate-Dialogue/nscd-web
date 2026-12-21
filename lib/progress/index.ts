@@ -28,7 +28,7 @@ const CHANGE_EVENT = "nscd:progress-changed";
 const TABLE = "vocabulary_progress";
 
 /** Resolve the session-aware client + user id, or null when logged out. */
-async function getAuth(): Promise<{ client: SupabaseClient; userId: string } | null> {
+export async function getAuth(): Promise<{ client: SupabaseClient; userId: string } | null> {
   const client = getBrowserSupabase();
   if (!client) return null;
   const { data } = await client.auth.getUser();

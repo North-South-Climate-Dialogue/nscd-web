@@ -16,9 +16,10 @@ export interface NavItem {
 
 export const NAV: NavItem[] = [
   {
-    href: "/learning/glossary",
+    href: "/learning/levels",
     label: "Learn",
     children: [
+      { href: "/learning/levels", label: "Levels" },
       { href: "/learning/glossary", label: "Glossary" },
       { href: "/learning/pinyin-guide", label: "Simple Pinyin Guide" },
       { href: "/learning/flashcards", label: "Flashcards" },
