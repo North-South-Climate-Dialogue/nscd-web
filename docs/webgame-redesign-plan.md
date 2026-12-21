@@ -141,7 +141,7 @@ A rejected or reported term goes back to its author, then through review again b
 
 ## Backend changes (Supabase)
 
-**Status: written and tested locally; not yet run on the live database.** See `supabase/migrations/004_learning_path.sql` and `005_community_terms.sql`, and the setup steps in `supabase/README.md`.
+**Status: live in Supabase since Dec 21, 2026. No page uses it yet.** See `supabase/migrations/004_learning_path.sql` and `005_community_terms.sql`, and the setup steps in `supabase/README.md`.
 
 The backend needs three new tables and three new columns; nothing that works today has to be rebuilt. The 149 core terms stay in the vocabulary file in the code. Community terms live in Supabase, and the site merges both lists when a page loads.
 
