@@ -141,15 +141,18 @@ A rejected or reported term goes back to its author, then through review again b
 
 ## Backend changes (Supabase)
 
-The backend needs three new tables and two new columns; nothing that works today has to be rebuilt. The 149 core terms stay in the vocabulary file in the code. Community terms live in Supabase, and the site merges both lists when a page loads.
+**Status: written and tested locally; not yet run on the live database.** See `supabase/migrations/004_learning_path.sql` and `005_community_terms.sql`, and the setup steps in `supabase/README.md`.
+
+The backend needs three new tables and three new columns; nothing that works today has to be rebuilt. The 149 core terms stay in the vocabulary file in the code. Community terms live in Supabase, and the site merges both lists when a page loads.
 
 | Change | What it stores | Needed for |
 | --- | --- | --- |
 | `user_profiles`: new `learning_track` column | Each user's track: English speaker or Mandarin speaker | Language choice |
+| `user_profiles`: new `is_bilingual` column | Whether the user says they are fluent in both languages | Translations section |
 | `vocabulary_progress`: new `track` column | Which track a learned word belongs to | Language choice |
 | New table `unit_progress` | Per user, track and unit: best quiz score and when the unit was passed | Learning path |
 | New table `proposed_terms` | Each proposed term with all its fields, who proposed it, and its status (in review, live, returned, hidden) | Translations section |
-| New table `term_reviews` | One row per reviewer per proposal: approve or reject, plus an optional note | Translations section |
+| New table `term_reviews` | One row per reviewer per proposal: approve, reject, suggest a fix, or report, with a note | Translations section |
 
 The database itself enforces the approval rules, so they cannot be bypassed from the website: a reviewer cannot review their own proposal or vote twice, and a proposal becomes live automatically once it has two approvals and no open rejection.
 

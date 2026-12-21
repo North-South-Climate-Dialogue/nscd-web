@@ -146,21 +146,34 @@ Web/
 
 ---
 
-## What's NOT in the Database (Yet)
+## Learning Path and Translations (migrations 004 and 005)
 
-To keep the MVP simple, the following are **deliberately left out** for now:
+These support the plan in `docs/webgame-redesign-plan.md`. No page uses them yet.
 
-- ❌ Quiz scores or attempts
-- ❌ Full vocabulary word content (definitions, translations)
-- ❌ Matching game data
-- ❌ Word categories or difficulty levels
+| Table | What it holds |
+|---|---|
+| `user_profiles` | Now also the user's track and whether they say they're bilingual |
+| `unit_progress` | Best quiz score per unit, and when the unit was passed (80%) |
+| `proposed_terms` | Community terms: in review, live, returned or hidden |
+| `term_reviews` | Approvals, rejections, suggested fixes and reports |
 
-These can be added later as the product grows.
+The database enforces the rules, so the website can't bypass them:
+
+- A term goes live after **two approvals** from people who didn't write or edit it.
+- Reviewers must have passed 3 units, or have marked themselves as bilingual.
+- Editing a term cancels its earlier approvals.
+- One report hides a live term until it is fixed and approved again.
+
+The app talks to these tables through `lib/supabase/learning.ts` and `lib/supabase/community-terms.ts`.
+
+**Making someone a facilitator:** in Supabase, open Table Editor → `user_profiles` and set `is_facilitator` to true. Users can't change this themselves.
 
 ---
 
-## Next Steps (When You're Ready)
+## Running the Migrations
 
-1. **Run the migration** — paste `001_initial_schema.sql` into the Supabase SQL editor to create the tables.
-2. **Add environment variables** — add your Supabase URL and key to the app's `.env.local` file.
-3. **Connect the frontend** — import the helper functions into your React components when the UI is ready.
+In the Supabase dashboard, open the SQL Editor, paste in one file at a time from `supabase/migrations/`, in number order, and click Run. Skip files that have already been run. If 004 or 005 fails, it changes nothing.
+
+004 and 005 are safe to run while the site is live.
+
+**Before the Mandarin-speaker track launches:** the original rule of one progress row per user per word must be dropped, and `lib/supabase/vocabulary-progress.ts` and `lib/progress/index.ts` must save and read by `track`. Until then, a word can only be learned on one track.
