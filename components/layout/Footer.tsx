@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { FIRST_LEVEL } from "./nav-items";
 
 export default function Footer() {
   return (
@@ -19,11 +20,10 @@ export default function Footer() {
             </p>
           </div>
           <FooterCol heading="Learn" items={[
-            { href: "/learning/levels",       label: "Levels" },
+            FIRST_LEVEL,
+            { href: "/learning/levels",       label: "All levels" },
             { href: "/learning/glossary",     label: "Glossary" },
             { href: "/learning/pinyin-guide", label: "Simple Pinyin Guide" },
-            { href: "/learning/flashcards",   label: "Flashcards" },
-            { href: "/learning/quiz",         label: "Test your understanding" },
           ]} />
           <FooterCol heading="Quiz" items={[
             { href: "/quiz", label: "Take the quiz" },

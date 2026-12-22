@@ -1,3 +1,5 @@
+import units from "@/data/units.json";
+
 /**
  * Shared navigation data for the desktop Navbar (server component) and the
  * mobile drawer (client component), so both stay in sync from one source.
@@ -14,16 +16,21 @@ export interface NavItem {
   children?: NavChild[];
 }
 
+/** Follows data/units.json, so it stays right if the levels are reordered. */
+export const FIRST_LEVEL: NavChild = {
+  href: `/learning/levels/${units[0].id}`,
+  label: "Start with Level 1",
+};
+
 export const NAV: NavItem[] = [
   {
     href: "/learning/levels",
     label: "Learn",
     children: [
-      { href: "/learning/levels", label: "Levels" },
+      FIRST_LEVEL,
+      { href: "/learning/levels", label: "All levels" },
       { href: "/learning/glossary", label: "Glossary" },
       { href: "/learning/pinyin-guide", label: "Simple Pinyin Guide" },
-      { href: "/learning/flashcards", label: "Flashcards" },
-      { href: "/learning/quiz", label: "Test your understanding" },
     ],
   },
   { href: "/quiz", label: "Quiz" },
